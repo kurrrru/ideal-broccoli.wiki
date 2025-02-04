@@ -9,4 +9,4 @@ RFCを読み、telnetやNGINXを用いたテストを実施してください。
 RFCの全てを実装する必要はありませんが、読むことで必要な機能の開発に役立ちます。
 - [RFC](https://github.com/kurrrru/ideal-broccoli/wiki/RFC)
 - [telnet](https://github.com/kurrrru/ideal-broccoli/wiki/telnet)
-- NGINX
+- [NGINX](https://github.com/kurrrru/ideal-broccoli/wiki/NGINX)

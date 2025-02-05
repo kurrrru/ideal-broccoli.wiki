@@ -1,3 +1,3 @@
 Welcome to the ideal-broccoli wiki!
 
-hello
+hello [webserv](https://github.com/kurrrru/ideal-broccoli/wiki/webserv)

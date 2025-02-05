@@ -12,12 +12,16 @@ Unix系システムで使用される I/O多重化（I/O Multiplexing） を実�
 3. 読み書き可能なソケットがあれば `poll()` は即座に返り、サーバーはそのソケットの処理を実行する。  
 4. サーバーは引き続き `poll()` を呼び出し、新しいリクエストを処理する。  
 ```mermaid
-graph TD;
-    A[クライアントからの接続/リクエスト] -->|複数のソケットを登録| B["poll()"の監視開始];
-    B -->|読み書き可能なソケットが見つかる| C[対象ソケットの処理];
-    C --> D[データの読み取り/書き込み];
-    D --> E["poll()"を再実行];
-    E --> B;
+sequenceDiagram
+    participant Client as クライアント (ブラウザ)
+    participant Server as Web サーバー
+    participant Poll as poll() による監視
+
+    Client->>Server: 1. HTTP リクエストを送信 (例: GET /index.html)
+    Server->>Poll: 2. poll() でソケットの状態を監視
+    Poll-->>Server: 3. 読み書き可能なソケットが見つかる
+    Server->>Client: 4. データを送信 (HTTP レスポンス)
+    Server->>Poll: 5. poll() を再実行して新しいリクエストを待機
 ```
 
 ## poll() と類似関数の比較

@@ -1,6 +1,6 @@
 ```mermaid
 sequenceDiagram
-    participant Client as クライアント (ブラウザ)
+    participant Client as クライアント
     participant Server as Web サーバー
     participant Poll as poll() で I/O 監視
     participant CGI as CGI プロセス (PHP, Pythonなど)
